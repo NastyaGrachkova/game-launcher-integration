@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основной сайт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background: #f0f0f0;
+            margin: 0;
+        }
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #27ae60;
+            transform: scale(1.02);
+        }
+        .long-text {
+            height: 2000px;
+            background: linear-gradient(to bottom, #fff, #e0e0e0);
+            margin-top: 20px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Добро пожаловать на основной сайт</h1>
+        <p>Нажмите кнопку, чтобы запустить внешнее приложение.</p>
+        <button id="launch-btn"> Запустить игру</button>
+        <div class="long-text">
+            <p>Этот контент предназначен для проверки блокировки скролла. 
+        </div>
+    </div>
+
+    <script src="../integration-module/game-launcher.js"></script>
+    <script>
+        document.getElementById('launch-btn').addEventListener('click', () => {
+            if (document.querySelector('game-launcher')) {
+                return;
+            }
+            const launcher = document.createElement('game-launcher');
+            launcher.setAttribute('src', 'http://127.0.0.1:5500/external-app/index.html');
+            document.body.appendChild(launcher);
+        });
+    </script>
+</body>
+</html>
